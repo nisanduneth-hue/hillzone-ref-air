@@ -1,189 +1,29 @@
-
-
-<!DOCTYPE html>
-
-<html lang="en">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Chillzone Ref & Air</title>
-
-<style>
-
-*{box-sizing:border-box}
-
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172033}
-
-header{background:#102b46;color:white;padding:22px}
-
-header h1{margin:0;font-size:23px}
-
-header p{margin:7px 0 0;color:#c9d8e8}
-
-main{max-width:1100px;margin:auto;padding:20px}
-
-h2{font-size:21px}
-
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-
-.card{background:white;padding:18px;border-radius:13px;box-shadow:0 2px 8px #0000000b}
-
-.card small{color:#66758a}
-
-.number{font-size:27px;font-weight:bold;margin-top:10px;color:#087e8b}
-
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-
-button{border:0;border-radius:9px;padding:13px 16px;background:#087e8b;color:white;font-weight:bold;font-size:14px}
-
-button.secondary{background:#e4edf3;color:#17334b}
-
-.panel{background:white;padding:18px;border-radius:13px;margin-top:18px}
-
-input,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ccd5df;border-radius:8px;font-size:15px}
-
-label{font-size:14px;font-weight:bold}
-
-footer{text-align:center;padding:25px;color:#718096;font-size:13px}
-
-@media(min-width:650px){.cards{grid-template-columns:repeat(4,1fr)}}
-
-</style>
-
-</head>
-
-<body>
-
-<header>
-
-<h1>❄ Chillzone Ref & Air</h1>
-
-<p>Service & Repair Management System</p>
-
-</header>
-
-<main>
-
-<h2>Dashboard</h2>
-
-<div class="cards">
-
-<div class="card"><small>Total Customers</small><div class="number">0</div></div>
-
-<div class="card"><small>Pending Jobs</small><div class="number">0</div></div>
-
-<div class="card"><small>Completed Jobs</small><div class="number">0</div></div>
-
-<div class="card"><small>Today's Jobs</small><div class="number">0</div></div>
-
-</div>
-
-<div class="actions">
-
-<button onclick="showForm()">+ New Service Job</button>
-
-<button class="secondary" onclick="alert('Customer management coming soon')">Customers</button>
-
-<button class="secondary" onclick="alert('Job calendar coming soon')">Job Calendar</button>
-
-<button class="secondary" onclick="alert('Reports coming soon')">Reports</button>
-
-</div>
-
-<section class="panel" id="jobForm" hidden>
-
-<h2>New Service Job</h2>
-
-<label>Customer Name</label>
-
-<input id="customer" placeholder="Customer name">
-
-<label>Phone Number</label>
-
-<input id="phone" placeholder="07XXXXXXXX" type="tel">
-
-<label>Equipment</label>
-
-<select id="equipment">
-
-<option>Refrigerator</option>
-
-<option>Air Conditioner</option>
-
-<option>Washing Machine</option>
-
-<option>Other Electrical Appliance</option>
-
-</select>
-
-<label>Problem Description</label>
-
-<input id="problem" placeholder="Describe the problem">
-
-<button onclick="saveJob()">Save Job</button>
-
-</section>
-
-<section class="panel">
-
-<h2>Recent Service Jobs</h2>
-
-<div id="jobs">No service jobs added yet.</div>
-
-</section>
-
-</main>
-
-<footer>
-
-Chillzone Ref & Air · 66/1, Yehiya Road, Issadeen Town, Matara<br>
-
-0776633888
-
-</footer>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b46"><title>Chillzone Ref & Air</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+:root{--n:#102b46;--b:#1769aa;--bg:#f3f6fa;--ink:#172536;--muted:#68788a;--line:#dce4ed}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}header{background:var(--n);color:white;padding:18px max(16px,calc((100% - 1100px)/2))}header h1{font-size:21px;margin:0}header p{margin:6px 0 0;color:#c9d8e8;font-size:13px}main{max-width:1100px;margin:22px auto;padding:0 14px}.panel,.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #102b4608}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white;margin:5px 0 12px}textarea{min-height:70px}label{font-size:13px;font-weight:700;color:#435367}button{border:0;border-radius:8px;background:var(--b);color:white;padding:11px 15px;font-weight:700;font-size:14px}button.secondary,nav button{background:#e8eef5;color:#18344f}.actions,.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}nav{display:flex;gap:8px;overflow:auto;margin-bottom:16px}nav button{white-space:nowrap}nav button.active{background:var(--n);color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{font-size:26px;font-weight:700;margin-top:7px}.hidden{display:none!important}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}.tablewrap{overflow:auto}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#e8eef5;font-size:11px}#notice{padding:11px;border-radius:8px;margin-bottom:12px;display:none;background:#e8f5ed;color:#14532d}#notice.error{background:#feeceb;color:#8a1c13}@media(min-width:700px){.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wide{grid-column:1/-1}}
+</style></head><body><header><h1>CHILLZONE REF & AIR</h1><p>Service & Repair Management · Matara · 077 663 3888</p></header><main><div id="notice"></div>
+<section id="setup" class="panel"><h2>Connect your business system</h2><p class="muted">Enter the Supabase Project URL and publishable key used in Vercel.</p><label>Supabase Project URL</label><input id="projectUrl" placeholder="https://your-project.supabase.co"><label>Supabase Publishable Key</label><input id="publishableKey" placeholder="sb_publishable_..."><button id="connectBtn">Connect</button></section>
+<section id="login" class="panel hidden"><h2>Admin / Technician Login</h2><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Sign in</button><p class="muted">Accounts are created by the administrator in Supabase Authentication.</p></section>
+<section id="app" class="hidden"><div class="row panel"><div><strong id="welcome"></strong><div class="muted" id="businessInfo"></div></div><button class="secondary" id="logoutBtn">Sign out</button></div><nav id="tabs"><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="jobs">Service Jobs</button><button data-tab="customers">Customers</button></nav>
+<section id="dashboard" class="tab"><div class="grid"><div class="card"><div class="muted">Total Customers</div><div class="stat" id="customerCount">—</div></div><div class="card"><div class="muted">Open Jobs</div><div class="stat" id="openCount">—</div></div><div class="card"><div class="muted">Completed Jobs</div><div class="stat" id="doneCount">—</div></div></div><div class="panel"><div class="row"><h2>Recent Service Jobs</h2><button data-goto="jobs">View jobs</button></div><div id="recentJobs" class="muted">Loading…</div></div></section>
+<section id="customers" class="tab hidden"><div class="panel"><h2>Add Customer</h2><div class="formgrid"><div><label>Customer name *</label><input id="cName"></div><div><label>Phone</label><input id="cPhone" type="tel"></div><div class="wide"><label>Address</label><textarea id="cAddress"></textarea></div><div class="wide"><label>Notes</label><textarea id="cNotes"></textarea></div></div><button id="saveCustomer">Save Customer</button></div><div class="panel"><div class="row"><h2>Customer Directory</h2><button class="secondary" id="refreshCustomers">Refresh</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Address</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></section>
+<section id="jobs" class="tab hidden"><div class="panel"><h2>Create Service Job</h2><div class="formgrid"><div><label>Customer *</label><select id="jCustomer"><option value="">Select customer</option></select></div><div><label>Customer name (if not listed)</label><input id="jName"></div><div><label>Phone</label><input id="jPhone" type="tel"></div><div><label>Appliance *</label><select id="jAppliance"><option value="">Select appliance</option><option>Air Conditioner</option><option>Refrigerator</option><option>Freezer</option><option>Washing Machine</option><option>Water Dispenser</option><option>Other Electrical Appliance</option></select></div><div><label>Brand</label><input id="jBrand"></div><div><label>Model</label><input id="jModel"></div><div><label>Scheduled date</label><input id="jDate" type="datetime-local"></div><div><label>Status</label><select id="jStatus"><option value="pending">Pending</option><option value="scheduled">Scheduled</option><option value="in_progress">In Progress</option><option value="completed">Completed</option></select></div><div class="wide"><label>Service address</label><input id="jAddress"></div><div class="wide"><label>Reported problem *</label><textarea id="jProblem"></textarea></div><div class="wide"><label>Diagnosis / Work done</label><textarea id="jWork"></textarea></div></div><button id="saveJob">Save Service Job</button></div><div class="panel"><div class="row"><h2>Service Job List</h2><button class="secondary" id="refreshJobs">Refresh</button></div><div class="tablewrap"><table><thead><tr><th>Job</th><th>Customer</th><th>Appliance / Problem</th><th>Status</th><th>Date</th></tr></thead><tbody id="jobRows"></tbody></table></div></div></section></section><p class="muted">Chillzone Ref & Air · Cloud-connected starter version. Access is controlled by Supabase login and database policies.</p></main>
 <script>
-
-function showForm(){
-
-document.getElementById('jobForm').hidden=false;
-
-}
-
-function saveJob(){
-
-const name=document.getElementById('customer').value.trim();
-
-const phone=document.getElementById('phone').value.trim();
-
-const equipment=document.getElementById('equipment').value;
-
-const problem=document.getElementById('problem').value.trim();
-
-if(!name||!phone||!problem){alert('Please fill all fields');return;}
-
-const item=document.createElement('p');
-
-item.textContent=name+' · '+phone+' · '+equipment+' · '+problem;
-
-document.getElementById('jobs').appendChild(item);
-
-document.getElementById('jobForm').hidden=true;
-
-document.getElementById('customer').value='';
-
-document.getElementById('phone').value='';
-
-document.getElementById('problem').value='';
-
-}
-
-</script>
-
-</body>
-
-</html>
+let sb=null,profile=null,business=null;const $=id=>document.getElementById(id);
+function notify(m,e=false){let n=$('notice');n.textContent=m;n.className=e?'error':'';n.style.display='block';scrollTo({top:0,behavior:'smooth'});}function clearNotice(){$('notice').style.display='none';}
+function show(w){['setup','login','app'].forEach(id=>$(id).classList.toggle('hidden',id!==w));}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('projectUrl').value=localStorage.getItem('cz_url')||'';$('publishableKey').value=localStorage.getItem('cz_key')||'';
+function makeClient(){sb=window.supabase.createClient($('projectUrl').value.trim(),$('publishableKey').value.trim());}
+$('connectBtn').onclick=async()=>{clearNotice();if(!$('projectUrl').value.trim()||!$('publishableKey').value.trim())return notify('Enter both Supabase settings.',true);try{makeClient();localStorage.setItem('cz_url',$('projectUrl').value.trim());localStorage.setItem('cz_key',$('publishableKey').value.trim());show('login');await restoreSession();}catch(e){notify(e.message,true);}};
+if($('projectUrl').value&&$('publishableKey').value){try{makeClient();show('login');}catch(e){}}
+$('loginBtn').onclick=async()=>{clearNotice();if(!sb)return notify('Connect Supabase first.',true);let {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)return notify(error.message,true);await loadApp();};
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();profile=null;business=null;show('login');};
+async function restoreSession(){let {data,error}=await sb.auth.getSession();if(error)throw error;if(data.session)await loadApp();}
+async function loadApp(){clearNotice();let {data:{user}}=await sb.auth.getUser();if(!user)return show('login');let {data:p,error}=await sb.from('profiles').select('id,business_id,full_name,role,active').eq('id',user.id).single();if(error||!p||!p.active)return notify(error?.message||'Profile inactive or not linked to a business. Ask admin to check Profiles.',true);profile=p;let {data:b,error:be}=await sb.from('businesses').select('name,phone,address,currency').eq('id',p.business_id).single();if(be)return notify(be.message,true);business=b;$('welcome').textContent='Welcome, '+p.full_name+' ('+p.role+')';$('businessInfo').textContent=b.name+' · '+b.phone+' · '+b.address;show('app');await refreshAll();}
+async function refreshAll(){await Promise.all([loadCustomers(),loadJobs()]);}
+async function loadCustomers(){let {data,error}=await sb.from('customers').select('id,name,phone,address').eq('business_id',profile.business_id).order('created_at',{ascending:false});if(error)return notify(error.message,true);$('customerCount').textContent=data.length;$('customerRows').innerHTML=data.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone||'')}</td><td>${esc(c.address||'')}</td></tr>`).join('')||'<tr><td colspan="3">No customers yet.</td></tr>';$('jCustomer').innerHTML='<option value="">Select customer</option>'+data.map(c=>`<option value="${c.id}">${esc(c.name)}${c.phone?' · '+esc(c.phone):''}</option>`).join('');}
+async function loadJobs(){let {data,error}=await sb.from('service_jobs').select('id,job_number,customer_name,appliance_category,problem,status,scheduled_at,created_at').eq('business_id',profile.business_id).order('created_at',{ascending:false}).limit(100);if(error)return notify(error.message,true);$('openCount').textContent=data.filter(j=>!['completed','cancelled'].includes(j.status)).length;$('doneCount').textContent=data.filter(j=>j.status==='completed').length;$('jobRows').innerHTML=data.map(j=>`<tr><td>#${j.job_number}</td><td>${esc(j.customer_name)}</td><td>${esc(j.appliance_category)}<br><span class="muted">${esc(j.problem||'')}</span></td><td><span class="tag">${esc(j.status.replace('_',' '))}</span></td><td>${j.scheduled_at?new Date(j.scheduled_at).toLocaleString():'—'}</td></tr>`).join('')||'<tr><td colspan="5">No service jobs yet.</td></tr>';$('recentJobs').innerHTML='<div class="tablewrap"><table><thead><tr><th>Job</th><th>Customer</th><th>Status</th></tr></thead><tbody>'+data.slice(0,5).map(j=>`<tr><td>#${j.job_number}</td><td>${esc(j.customer_name)}</td><td>${esc(j.status.replace('_',' '))}</td></tr>`).join('')+'</tbody></table></div>';}
+$('saveCustomer').onclick=async()=>{clearNotice();let name=$('cName').value.trim();if(!name)return notify('Customer name is required.',true);let {error}=await sb.from('customers').insert({business_id:profile.business_id,name,phone:$('cPhone').value.trim()||null,address:$('cAddress').value.trim()||null,notes:$('cNotes').value.trim()||null});if(error)return notify(error.message,true);['cName','cPhone','cAddress','cNotes'].forEach(id=>$(id).value='');notify('Customer saved.');await loadCustomers();};
+$('saveJob').onclick=async()=>{clearNotice();let customer=null,selected=$('jCustomer').value;if(selected){let r=await sb.from('customers').select('id,name,phone,address').eq('id',selected).single();if(r.error)return notify(r.error.message,true);customer=r.data;}let customerName=customer?.name||$('jName').value.trim(),appliance=$('jAppliance').value,problem=$('jProblem').value.trim();if(!customerName||!appliance||!problem)return notify('Choose a customer or enter a name, appliance and problem.',true);let payload={business_id:profile.business_id,customer_id:customer?.id||null,customer_name:customerName,customer_phone:customer?.phone||$('jPhone').value.trim()||null,service_address:$('jAddress').value.trim()||customer?.address||null,appliance_category:appliance,appliance_brand:$('jBrand').value.trim()||null,appliance_model:$('jModel').value.trim()||null,problem,diagnosis:$('jWork').value.trim()||null,status:$('jStatus').value,scheduled_at:$('jDate').value?new Date($('jDate').value).toISOString():null,created_by:profile.id};let {error}=await sb.from('service_jobs').insert(payload);if(error)return notify(error.message,true);['jCustomer','jName','jPhone','jAppliance','jBrand','jModel','jDate','jAddress','jProblem','jWork'].forEach(id=>$(id).value='');$('jStatus').value='pending';notify('Service job saved.');await loadJobs();};
+document.querySelectorAll('#tabs button').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('hidden',t.id!==btn.dataset.tab));clearNotice();});document.querySelectorAll('[data-goto]').forEach(btn=>btn.onclick=()=>document.querySelector(`#tabs button[data-tab="${btn.dataset.goto}"]`).click());$('refreshCustomers').onclick=loadCustomers;$('refreshJobs').onclick=loadJobs;if(sb)restoreSession();
+</script></body></html>
