@@ -1,0 +1,189 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Chillzone Ref & Air</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172033}
+
+header{background:#102b46;color:white;padding:22px}
+
+header h1{margin:0;font-size:23px}
+
+header p{margin:7px 0 0;color:#c9d8e8}
+
+main{max-width:1100px;margin:auto;padding:20px}
+
+h2{font-size:21px}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+
+.card{background:white;padding:18px;border-radius:13px;box-shadow:0 2px 8px #0000000b}
+
+.card small{color:#66758a}
+
+.number{font-size:27px;font-weight:bold;margin-top:10px;color:#087e8b}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+
+button{border:0;border-radius:9px;padding:13px 16px;background:#087e8b;color:white;font-weight:bold;font-size:14px}
+
+button.secondary{background:#e4edf3;color:#17334b}
+
+.panel{background:white;padding:18px;border-radius:13px;margin-top:18px}
+
+input,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #ccd5df;border-radius:8px;font-size:15px}
+
+label{font-size:14px;font-weight:bold}
+
+footer{text-align:center;padding:25px;color:#718096;font-size:13px}
+
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,1fr)}}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>❄ Chillzone Ref & Air</h1>
+
+<p>Service & Repair Management System</p>
+
+</header>
+
+<main>
+
+<h2>Dashboard</h2>
+
+<div class="cards">
+
+<div class="card"><small>Total Customers</small><div class="number">0</div></div>
+
+<div class="card"><small>Pending Jobs</small><div class="number">0</div></div>
+
+<div class="card"><small>Completed Jobs</small><div class="number">0</div></div>
+
+<div class="card"><small>Today's Jobs</small><div class="number">0</div></div>
+
+</div>
+
+<div class="actions">
+
+<button onclick="showForm()">+ New Service Job</button>
+
+<button class="secondary" onclick="alert('Customer management coming soon')">Customers</button>
+
+<button class="secondary" onclick="alert('Job calendar coming soon')">Job Calendar</button>
+
+<button class="secondary" onclick="alert('Reports coming soon')">Reports</button>
+
+</div>
+
+<section class="panel" id="jobForm" hidden>
+
+<h2>New Service Job</h2>
+
+<label>Customer Name</label>
+
+<input id="customer" placeholder="Customer name">
+
+<label>Phone Number</label>
+
+<input id="phone" placeholder="07XXXXXXXX" type="tel">
+
+<label>Equipment</label>
+
+<select id="equipment">
+
+<option>Refrigerator</option>
+
+<option>Air Conditioner</option>
+
+<option>Washing Machine</option>
+
+<option>Other Electrical Appliance</option>
+
+</select>
+
+<label>Problem Description</label>
+
+<input id="problem" placeholder="Describe the problem">
+
+<button onclick="saveJob()">Save Job</button>
+
+</section>
+
+<section class="panel">
+
+<h2>Recent Service Jobs</h2>
+
+<div id="jobs">No service jobs added yet.</div>
+
+</section>
+
+</main>
+
+<footer>
+
+Chillzone Ref & Air · 66/1, Yehiya Road, Issadeen Town, Matara<br>
+
+0776633888
+
+</footer>
+
+<script>
+
+function showForm(){
+
+document.getElementById('jobForm').hidden=false;
+
+}
+
+function saveJob(){
+
+const name=document.getElementById('customer').value.trim();
+
+const phone=document.getElementById('phone').value.trim();
+
+const equipment=document.getElementById('equipment').value;
+
+const problem=document.getElementById('problem').value.trim();
+
+if(!name||!phone||!problem){alert('Please fill all fields');return;}
+
+const item=document.createElement('p');
+
+item.textContent=name+' · '+phone+' · '+equipment+' · '+problem;
+
+document.getElementById('jobs').appendChild(item);
+
+document.getElementById('jobForm').hidden=true;
+
+document.getElementById('customer').value='';
+
+document.getElementById('phone').value='';
+
+document.getElementById('problem').value='';
+
+}
+
+</script>
+
+</body>
+
+</html>
